@@ -29,7 +29,7 @@ Flow: working directory, staging area, local repository, remote repository.
 | CodeBuild | Builds and tests code |
 | CodeDeploy | Deploys to EC2, Lambda or ECS |
 
-This project uses GitHub Actions for the pipeline and S3 for hosting.
+This project uses GitHub Actions for the pipeline and GitHub Pages for hosting. The AWS services above were studied, not deployed.
 
 ## Security
-OIDC gives the workflow short-lived AWS credentials, so no access keys are stored in GitHub. The role can only upload one file.
+The pipeline uses only the permissions it needs: `pages: write` and `id-token: write` for the deploy job. No access keys or passwords are stored in the repository. For AWS deployments, OIDC can similarly give a workflow short-lived credentials.
